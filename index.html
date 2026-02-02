@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEUTRAL</title>
+  <meta name="description" content="NEUTRAL — a neutral, informational severity estimate in ~10 seconds. No account. Anonymous." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css?v=2000" />
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/neutral-logo-black-32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/neutral-logo-white-32.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/neutral-logo-black-180.png">
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">N</div>
+      <div class="brandText">
+        <div class="brandName">NEUTRAL</div>
+        <div class="brandSub">Informational estimate • Private by design</div>
+      </div>
+    </div>
+
+    <div class="headerRight">
+      <div class="status" title="Backend status">
+        <span id="statusDot" class="dot dot-warn" aria-hidden="true"></span>
+        <span id="statusText" class="statusText">Checking…</span>
+      </div>
+
+      <button id="themeToggle" class="iconBtn" type="button" aria-label="Toggle dark/light theme">
+        <span id="themeIcon" aria-hidden="true">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1 class="heroTitle">A neutral severity estimate in ~10 seconds.</h1>
+      <p class="heroSub">No account. Anonymous. Informational only — not medical, legal, or financial advice.</p>
+
+      <div class="chips" aria-label="Key benefits">
+        <span class="chip">No signup</span>
+        <span class="chip">Anonymous</span>
+        <span class="chip">Fast</span>
+      </div>
+
+      <div class="grid3">
+        <div class="card mini">
+          <div class="miniTop">
+            <span class="miniIcon" aria-hidden="true">🕶️</span>
+            <strong>Privacy-first</strong>
+          </div>
+          <div class="muted">Avoid names, phone numbers, addresses.</div>
+        </div>
+        <div class="card mini">
+          <div class="miniTop">
+            <span class="miniIcon" aria-hidden="true">⚡</span>
+            <strong>Instant</strong>
+          </div>
+          <div class="muted">Score 0–10 + short explanation.</div>
+        </div>
+        <div class="card mini">
+          <div class="miniTop">
+            <span class="miniIcon" aria-hidden="true">🧭</span>
+            <strong>Neutral</strong>
+          </div>
+          <div class="muted">Designed to reduce bias and noise.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card collapsible" id="how">
+      <button class="collapseBtn" type="button" aria-expanded="false" aria-controls="howBody" id="howBtn">
+        <span class="h2">How it works</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="collapseBody" id="howBody" hidden>
+        <ol class="steps">
+          <li><strong>Choose</strong> a category.</li>
+          <li><strong>Describe</strong> the situation in plain words.</li>
+          <li><strong>Analyze</strong> to get an estimate (0–10).</li>
+          <li><strong>Improve</strong> clarity if confidence is low.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card form">
+      <label class="label" for="category">Category</label>
+      <select id="category" class="select">
+        <option value="general">General</option>
+        <option value="emotional">Emotional</option>
+        <option value="legal">Legal</option>
+        <option value="financial">Financial</option>
+      </select>
+
+      <label class="label" for="problem">Describe the situation</label>
+      <textarea id="problem" class="textarea" maxlength="1500" placeholder="Write a real description (who/what/when/why)."></textarea>
+
+      <div class="helper">
+        <div id="tip" class="tip">
+          <strong>Input helper:</strong>
+          <span id="tipText">Add who/what/when + any risk or consequence.</span>
+        </div>
+        <div id="warn" class="warn" hidden></div>
+      </div>
+
+      <div class="row">
+        <span id="counter" class="muted mono">0 / 1500</span>
+        <span id="clarityBadge" class="badge badge-muted" aria-live="polite">Clarity: —</span>
+      </div>
+
+      <button id="analyzeBtn" class="primaryBtn" type="button" disabled>
+        <span id="analyzeLabel">Analyze</span>
+        <span class="spinner" id="spinner" aria-hidden="true"></span>
+      </button>
+
+      <p class="fineprint">
+        Informational tool only. If you’re in immediate danger, contact local emergency services.
+      </p>
+    </section>
+
+    <section class="result card" id="resultCard" aria-live="polite">
+      <div class="resultEmpty" id="resultEmpty">
+        <div class="muted">Your result will appear here.</div>
+      </div>
+
+      <div id="resultBody" class="resultBody" hidden>
+        <div class="resultTop">
+          <div class="scoreRing" aria-hidden="true"><span id="scoreNum">—</span></div>
+          <div class="resultText">
+            <div class="resultTitle" id="resultTitle">Severity estimate</div>
+            <div class="resultSummary" id="resultSummary"></div>
+            <div class="resultMeta">
+              <span class="badge" id="confidenceBadge">Confidence: —</span>
+              <span class="badge" id="caseBadge">Case: —</span>
+              <button id="copyCaseBtn" class="linkBtn" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid2">
+          <div>
+            <div class="h3">Why this score</div>
+            <ul id="reasons" class="bullets"></ul>
+          </div>
+          <div>
+            <div class="h3">What could improve accuracy</div>
+            <ul id="missing" class="bullets muted"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card pricing" id="pricing">
+      <div class="pricingHead">
+        <div>
+          <div class="h2">Pricing</div>
+          <div class="muted">Basic estimate stays free. Paid features are optional.</div>
+        </div>
+        <span class="badge badge-muted">Coming soon</span>
+      </div>
+
+      <div class="grid3">
+        <div class="plan">
+          <div class="planTop">
+            <span class="badge">FREE</span>
+            <div class="planName">Basic</div>
+            <div class="planPrice">€0</div>
+          </div>
+          <ul class="planList">
+            <li>Score 0–10</li>
+            <li>Short summary</li>
+            <li>Confidence badge</li>
+          </ul>
+        </div>
+
+        <div class="plan planFeatured">
+          <div class="planTop">
+            <span class="badge badge-premium">POPULAR</span>
+            <div class="planName">Clarity</div>
+            <div class="planPrice">€1.99</div>
+          </div>
+          <ul class="planList">
+            <li>Deeper “why” explanation</li>
+            <li>Export / share</li>
+            <li>Extra clarity checks</li>
+          </ul>
+          <button class="planBtn" type="button" data-coming-soon="1">Unlock</button>
+        </div>
+
+        <div class="plan">
+          <div class="planTop">
+            <span class="badge">PLUS</span>
+            <div class="planName">Plus</div>
+            <div class="planPrice">€4.99</div>
+          </div>
+          <ul class="planList">
+            <li>Everything in Clarity</li>
+            <li>More history</li>
+            <li>Priority requests</li>
+          </ul>
+          <button class="planBtn" type="button" data-coming-soon="1">Choose</button>
+        </div>
+      </div>
+
+      <div class="fineprint muted">
+        Payments are not enabled yet. You can keep using NEUTRAL for free.
+      </div>
+    </section>
+
+    <footer class="footer card">
+      <div class="footerCols">
+        <div>
+          <div class="h3">Support</div>
+          <div class="muted">Email: <a href="mailto:support@getneutral.xyz">support@getneutral.xyz</a></div>
+        </div>
+        <div>
+          <div class="h3">Legal</div>
+          <div class="muted">
+            Informational tool only. Not a diagnosis, therapy, emergency service, or legal/financial advice.
+          </div>
+        </div>
+      </div>
+      <div class="footerBottom muted">© 2026 NEUTRAL</div>
+    </footer>
+  </main>
+
+  <!-- Toast (rendered only when needed; hidden by default) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (rename theme.txt->theme.js and brain.txt->brain.js after upload) -->
+  <script src="theme.js?v=2000"></script>
+  <script src="brain.js?v=2000"></script>
+</body>
+</html>
